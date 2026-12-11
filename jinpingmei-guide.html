@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>行前導讀：進場前，先認識西門府｜學術酒吧 Lectures by the Glass</title>
+<meta name="description" content="學術酒吧 12/12「酒色財氣：從《金瓶梅》學會職場降妖術」行前導讀：故事簡介、西門府人物關係圖、幾段原文與白話，以及四個可以帶來現場的問題。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="進場前，先認識西門府｜12/12 學術酒吧行前導讀">
+<meta property="og:description" content="大約 5 到 10 分鐘可以讀完：這本書在講什麼、西門府人物關係圖、幾段原文和白話翻譯，以及四個可以帶來現場的問題。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Oswald:wght@500;600&display=swap">
+<style>
+/* 行前導讀：寄給報名者的長頁閱讀，視覺比照行前通知 PDF（米白紙、紅色標籤、金色膠囊）。 */
+:root {
+  --bg: #fffdf8;
+  --paper: #faf5ec;
+  --line: #e4d9c6;
+  --fg: #1c1814;
+  --body: #3d362e;
+  --muted: #7a6f62;
+  --red: #b0283c;
+  --gold: #8a6a12;
+  --chip: #f2dfa6;
+  --ink: #1c1814;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --label: 'Oswald', 'Noto Sans TC', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--body); font-family: var(--sans); font-size: 16.5px; line-height: 1.85; }
+.wrap {
+  max-width: 46rem; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--red); }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+p { margin: 0; }
+b, strong { color: var(--fg); }
+
+.eyebrow { font-family: var(--label); font-size: 0.8rem; letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; text-decoration: none; }
+.eyebrow span { font-family: var(--sans); letter-spacing: 0.05em; }
+h1, h2 { font-family: var(--serif); font-weight: 900; color: var(--fg); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.25; }
+h2 { font-size: clamp(1.45rem, 4.8vw, 1.8rem); line-height: 1.35; }
+
+header { padding-block: 48px 8px; display: flex; flex-direction: column; gap: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.chip { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 0.92rem; color: var(--body); background: #fff; text-decoration: none; line-height: 1.5; }
+.chip.hl { background: var(--chip); border-color: var(--chip); color: #5a4510; font-weight: 700; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-top: 8px; font-size: 0.88rem; }
+.toc a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc a:hover { color: var(--red); border-color: var(--red); }
+
+section { padding-block: 44px 0; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px; }
+.lede { color: var(--muted); }
+
+/* 人物關係圖 */
+.map { display: flex; flex-direction: column; gap: 0; padding-top: 6px; }
+.card { background: var(--paper); border: 1px solid var(--line); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.card .tag { font-size: 0.8rem; color: var(--gold); line-height: 1.5; }
+.card .nm { font-family: var(--serif); font-weight: 900; font-size: 1.3rem; color: var(--fg); line-height: 1.4; }
+.card .ds { font-size: 0.86rem; color: var(--body); line-height: 1.65; }
+.card.lord { background: var(--ink); border-color: var(--ink); }
+.card.lord .tag { color: var(--chip); }
+.card.lord .nm, .card.lord .ds { color: #f5efe4; }
+.card.wife { background: #fff; }
+.nm em { font-style: normal; color: var(--red); }
+
+.top { display: grid; grid-template-columns: 1fr; gap: 0; }
+.link { display: flex; align-items: center; gap: 10px; justify-content: center; color: var(--red); font-size: 0.84rem; padding: 6px 0; }
+.link::before, .link::after { content: ""; height: 1px; width: 28px; background: var(--red); }
+.vlink { display: flex; flex-direction: column; align-items: center; color: var(--red); font-size: 0.84rem; line-height: 1.4; }
+.vlink::before, .vlink::after { content: ""; width: 1px; height: 12px; background: var(--red); }
+
+.wives { border: 1.5px dashed #cdbb98; background: var(--paper); padding: 26px 12px 12px; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.wives > .glabel { position: absolute; top: -0.8em; left: 14px; background: var(--bg); padding: 0 8px; font-size: 0.84rem; color: var(--gold); letter-spacing: 0.06em; }
+
+.others { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+.rel { display: inline-block; margin-bottom: 4px; font-size: 0.78rem; color: var(--red); border: 1px solid var(--red); border-radius: 999px; padding: 0 9px; align-self: flex-start; }
+.rel.dash { border-style: dashed; }
+
+.maplegend { font-size: 0.86rem; color: var(--muted); line-height: 1.8; padding-top: 8px; }
+
+@media (min-width: 640px) {
+  .top { grid-template-columns: 1fr auto 1.15fr; align-items: center; }
+  .top .link::before, .top .link::after { width: 22px; }
+  .top .link { padding: 0 8px; }
+  .wives { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 28px 14px 14px; }
+  .others { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 原文框 */
+.psg { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--line); padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.psg .src { font-size: 0.84rem; color: var(--gold); letter-spacing: 0.04em; }
+.psg .ctx { color: var(--muted); font-size: 0.95rem; }
+.psg blockquote { margin: 0; font-family: var(--serif); font-weight: 700; color: var(--fg); font-size: 1.12rem; line-height: 2; letter-spacing: 0.02em; }
+.psg blockquote p + p { margin-top: 10px; }
+.psg .gloss { font-size: 0.95rem; }
+.psg .gloss b { margin-right: 2px; }
+.psg .gloss + .gloss { margin-top: -6px; }
+
+/* 四個問題 */
+.qs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.qs li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; }
+.qs .no { grid-row: 1 / 3; font-family: var(--label); font-weight: 600; font-size: 1.9rem; color: var(--red); line-height: 1.2; align-self: end; }
+.qs .who { font-size: 0.82rem; color: var(--muted); }
+.qs .q { font-family: var(--serif); font-weight: 900; font-size: 1.18rem; color: var(--fg); line-height: 1.55; }
+
+ul.tips { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-block: 22px 48px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+footer .warn { font-weight: 700; color: var(--fg); }
+footer .credit { font-size: 0.84rem; color: var(--muted); }
+footer .more { font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="eyebrow" href="/">Lectures by the Glass · <span>行前導讀</span></a>
+  <h1>進場前，先認識西門府</h1>
+  <p>你不用讀過《金瓶梅》。這份導讀大約 5 到 10 分鐘可以讀完，讀過之後，12/12 下午教授提到的每一個名字、念出的每一段原文，你都會更容易接住。</p>
+  <div class="chips">
+    <span class="chip hl">酒色財氣：從《金瓶梅》學會職場降妖術</span>
+    <span class="chip">12/12（六）14:00–15:30</span>
+    <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%9D%B1%E8%B1%90%E8%A1%9761%E8%99%9F" target="_blank" rel="noopener">Drizzle by Fourplay ↗</a>
+  </div>
+  <nav class="toc" aria-label="本頁內容">
+    <a href="#story">這個故事在講什麼</a>
+    <a href="#cards">桌上的人物卡</a>
+    <a href="#map">人物關係圖</a>
+    <a href="#texts">先讀幾段原文</a>
+    <a href="#questions">四個問題</a>
+    <a href="#tips">當天的小提醒</a>
+  </nav>
+</header>
+
+<section id="story">
+  <h2>這個故事在講什麼</h2>
+  <p>《金瓶梅》寫於明朝晚期，作者署名「蘭陵笑笑生」，真實身分到今天還是個謎。它借了《水滸傳》裡武松殺嫂的那段故事當開頭，卻讓故事轉了彎：西門慶沒有被武松殺掉，而是把毒死丈夫的潘金蓮娶回家，當了第五房。</p>
+  <p>接下來的一百回，幾乎都發生在西門慶家裡。他靠藥舖起家，放貸、送禮，一路換到官職；家裡有一位正妻、五房妾，還有丫鬟、奶媽和一群跟著吃喝的朋友。每個人都想從這個家拿到些什麼：名分、寵愛、錢，或只是不被趕出門。</p>
+  <p>書名就來自其中三個女人：潘金蓮、李瓶兒、龐春梅。至於這一家人最後走到哪裡，我們留到現場揭曉。</p>
+</section>
+
+<section id="cards">
+  <h2>當天，桌上有一疊人物卡</h2>
+  <p>入座時，桌上會放幾張人物小卡，每張是西門府裡的一個人：可能是一家之主，可能是他的妻妾，也可能是府裡的下人或他身邊的朋友。正面寫著這個人在府裡的身份和個性，背面是他或她的背景故事。</p>
+  <p>不用指定，也不用扮演誰。聽到哪個人物想多知道一點，就拿起來翻，或跟同桌交換。最後一段，我們會請大家隨手拿一張，聊聊這個人背後的故事。下面的人物關係圖，可以先幫你認識這一家人。</p>
+</section>
+
+<section id="map">
+  <h2>西門府人物關係圖</h2>
+  <p class="lede">聽到一個名字想不起是誰，就回來看這一段。人物只介紹到故事開頭的樣子。</p>
+
+  <div class="map">
+    <div class="top">
+      <div class="card">
+        <span class="tag">府外・西門慶的朋友</span>
+        <span class="nm">應伯爵</span>
+        <span class="ds">結拜兄弟之一，跟著吃喝、說好話、牽線找生意</span>
+      </div>
+      <div class="link">結拜兄弟</div>
+      <div class="card lord">
+        <span class="tag">一家之主</span>
+        <span class="nm">西門慶</span>
+        <span class="ds">清河縣暴發戶。開生藥舖起家，放貸、送禮，一路換到官職</span>
+      </div>
+    </div>
+
+    <div class="vlink">一妻五妾</div>
+
+    <div class="wives">
+      <span class="glabel">妻妾・依進門順序</span>
+      <div class="card wife"><span class="tag">大娘・正妻</span><span class="nm">吳月娘</span><span class="ds">管家，掌管府裡的大小事</span></div>
+      <div class="card wife"><span class="tag">二娘</span><span class="nm">李嬌兒</span><span class="ds">妓院出身</span></div>
+      <div class="card wife"><span class="tag">三娘</span><span class="nm">孟玉樓</span><span class="ds">有錢的寡婦，帶著家產嫁入</span></div>
+      <div class="card wife"><span class="tag">四娘</span><span class="nm">孫雪娥</span><span class="ds">原是丫鬟，被收房成妾，管廚房</span></div>
+      <div class="card wife"><span class="tag">五娘</span><span class="nm">潘<em>金</em>蓮</span><span class="ds">毒死前夫武大郎之後嫁入</span></div>
+      <div class="card wife"><span class="tag">六娘</span><span class="nm">李<em>瓶</em>兒</span><span class="ds">原是西門慶結拜兄弟的妻子，帶著財產嫁入</span></div>
+    </div>
+
+    <div class="others">
+      <div class="card">
+        <span class="rel dash">潘金蓮的前夫</span>
+        <span class="tag">府外</span>
+        <span class="nm">武大郎</span>
+        <span class="ds">賣炊餅的小販，弟弟是打虎的武松</span>
+      </div>
+      <div class="card">
+        <span class="rel">潘金蓮的丫鬟・主僕</span>
+        <span class="tag">府裡・丫鬟</span>
+        <span class="nm">龐春<em>梅</em></span>
+        <span class="ds">潘金蓮房裡的丫鬟，聰明、心氣高</span>
+      </div>
+      <div class="card">
+        <span class="rel">李瓶兒之子官哥的奶媽</span>
+        <span class="tag">府裡・奶媽</span>
+        <span class="nm">如意兒</span>
+        <span class="ds">李瓶兒為西門慶生下兒子官哥後，請進府的奶媽</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="maplegend">黑底是一家之主；虛線框裡是他的一妻五妾；米色是府裡的下人與府外的人。<br>書名的三個字，就藏在潘<b>金</b>蓮、李<b>瓶</b>兒、龐春<b>梅</b>的名字裡。</p>
+</section>
+
+<section id="texts">
+  <h2>先讀幾段原文</h2>
+  <p class="lede">《金瓶梅》用的是明朝的白話，比想像中好讀。下面幾段能幫你先熟悉這本書的語氣，以及古人怎麼看它。我們附上一點背景和白話翻譯；書裡每個人的故事，就留到現場聽。</p>
+
+  <article class="psg">
+    <span class="src">明・謝肇淛〈金瓶梅跋〉・ 明朝人怎麼形容這本書</span>
+    <p class="ctx">謝肇淛是晚明的文人，讀過這本當時只在私下傳抄的小說，寫下這段評語。</p>
+    <blockquote><p>「其中朝野之政務，官私之晉接，閨闥之媟語，市里之猥談，與夫勢交利合之態，心輸背笑之局……窮極境象，駴意快心。」</p></blockquote>
+    <p class="gloss"><b>白話：</b>朝廷的政事、官場的往來、閨房裡的私語、市井裡的閒談，還有因權勢和利益結交、當面交心背後冷笑的人情世故，全都寫到了極致，讀了讓人既震驚又痛快。</p>
+    <p class="gloss"><b>帶著看：</b>情慾只是這本書的一部分。它真正寫的，是一整個社會怎麼交換。</p>
+  </article>
+
+  <article class="psg">
+    <span class="src">清・滿文本《金瓶梅》序 ・ 一百回，就是一百個警戒</span>
+    <p class="ctx">清朝初年，這本書被譯成滿文。譯者在序裡這樣概括它的內容。</p>
+    <blockquote><p>「凡百回中以為百戒，每回無過結交朋黨、鑽營勾串、流連會飲、淫黷通奸、貪婪索取、強橫欺凌、巧計誆騙、忿怒行兇、作樂無休、訛賴誣害、挑唆離間而已，其于修身齊家、裨益于國之事一無所有。」</p></blockquote>
+    <p class="gloss"><b>白話：</b>全書一百回，可以當成一百個警戒。每一回寫的，不外乎拉幫結派、鑽營巴結、流連酒席、姦淫私通、貪婪索取、仗勢欺人、設計詐騙、動怒行兇、玩樂無度、誣賴陷害、挑撥離間；對修身齊家、對國家有益的事，一件也沒有。</p>
+    <p class="gloss"><b>帶著看：</b>一本「只寫壞事」的書，為什麼被禁了還有人偷偷傳讀了四百年？</p>
+  </article>
+
+  <article class="psg">
+    <span class="src">《金瓶梅》四貪詞 ・ 酒、色、財、氣</span>
+    <p class="ctx">書的開頭有四首勸人戒除酒、色、財、氣的詞，也是這一場名字的由來。</p>
+    <blockquote>
+      <p>酒：「酒損精神破喪家，語言無狀鬧喧嘩。疏親慢友多由你，背義忘恩盡是他。切須戒，飲流霞。若能依此實無差。失卻萬事皆因此，今後逢賓只待茶。」</p>
+      <p>色：「休愛綠鬢美朱顏，少貪紅粉翠花鈿。損身害命多嬌態，傾國傾城色更鮮。莫戀此，養丹田。人能寡慾壽長年。從今罷卻閑風月，紙帳梅花獨自眠。」</p>
+      <p>財：「錢帛金珠籠內收，若非公道少貪求。親朋道義因財失，父子懷情為利休。急縮手，且抽頭。免使身心晝夜愁。兒孫自有兒孫福，莫與兒孫作遠憂。」</p>
+      <p>氣：「莫使強梁逞技能，揮拳捰袖弄精神。一時怒發無明穴，到後憂煎禍及身。莫太過，免災迍。勸君凡事放寬情。合撒手時須撒手，得饒人處且饒人。」</p>
+    </blockquote>
+    <p class="gloss"><b>白話：</b>酒：酒傷精神、敗壞家業，喝多了胡言亂語、吵吵鬧鬧，疏遠親友、背信忘恩都由它而起；戒了它就少犯錯，往後客人來了，奉茶就好。色：別迷戀年輕美貌，美色最會傷身害命；少一點慾望，才能活得長。財：不是正當來的錢就別貪；親友的情義常因錢斷掉，父子之情也會為利散去；該收手就收手，兒孫自有兒孫福。氣：別逞強好勝、捲袖動拳，一時火氣上來，事後的煩惱和災禍都會落到自己身上；凡事別太過，該放手就放手，能饒人處且饒人。</p>
+    <p class="gloss"><b>帶著看：</b>書一開頭就勸人戒掉這四樣，接下來一百回卻寫滿了這四樣。在西門府裡，它們就是大家拿來交換的東西。</p>
+  </article>
+
+  <article class="psg">
+    <span class="src">第 1 回 ・ 潘金蓮對丈夫武大郎說</span>
+    <p class="ctx">故事剛開始，潘金蓮還是賣炊餅的武大郎的妻子。夫妻租屋而住，常被鄰里的閒人騷擾，武大郎想搬家，卻拿不出錢。</p>
+    <blockquote><p>「呸！濁才料，你是個男子漢，倒擺布不開，常交老娘受氣。沒有銀子，把我的釵梳湊辦了去，有何難處！過後有了再治不遲。」</p></blockquote>
+    <p class="gloss"><b>白話：</b>呸，沒用的東西！你一個大男人，連這點事都搞不定，害我天天受氣。沒錢？把我的首飾拿去湊，有什麼難的！以後有錢再買回來就好。</p>
+    <p class="gloss"><b>帶著看：</b>這是她在書裡最早的樣子之一。記住這個語氣，聽故事的時候可以拿來對照。</p>
+  </article>
+</section>
+
+<section id="questions">
+  <h2>帶著四個問題來</h2>
+  <ol class="qs">
+    <li><span class="no">1</span><span class="who">西門慶｜有錢有官位的暴發戶</span><span class="q">你身邊有沒有一個人，什麼都有了，還是一直要證明自己贏了？</span></li>
+    <li><span class="no">2</span><span class="who">潘金蓮｜被罵了四百年的「壞女人」</span><span class="q">一個人變壞，是天生的，還是被逼出來的？</span></li>
+    <li><span class="no">3</span><span class="who">如意兒｜怕被趕出府的奶媽</span><span class="q">為了保住飯碗，你做過最委屈自己的事是什麼？</span></li>
+    <li><span class="no">4</span><span class="who">應伯爵｜跟在西門慶身邊說好話的朋友</span><span class="q">那個很會拍馬屁的同事，你是討厭他，還是有點佩服他？</span></li>
+  </ol>
+</section>
+
+<section id="tips">
+  <h2>當天的小提醒</h2>
+  <ul class="tips">
+    <li>13:40 開放入場，提早一點到，可以先找好位子，翻翻桌上的人物卡。</li>
+    <li>每張票含兩杯葡萄酒（每杯 60ml）：氣泡酒「潘金蓮的陷阱」和紅酒「西門府裡的溫柔鄉」。不喝酒的人可以選 Drizzle 調製的無酒精特調「一杯金瓶梅」。</li>
+    <li>不用讀過，也不用準備，帶著好奇心來就好。</li>
+    <li>教授會帶大家讀原文，包括書中相當露骨、帶有支配意味的情慾描寫，因此限 18 歲以上。</li>
+  </ul>
+</section>
+
+<footer>
+  <p class="warn">禁止酒駕｜飲酒過量，有害健康</p>
+  <p class="credit">學術酒吧 Lectures by the Glass・原文引自《金瓶梅》與明清評論</p>
+  <p class="more"><a href="/jinpingmei">場次資訊</a>　・　<a href="https://www.instagram.com/lectures_bytheglass/" target="_blank" rel="noopener">Instagram</a></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -9,6 +9,7 @@
 | `index.html` | `/` | 首頁；近期場次由檔案底部的 `EVENTS` 陣列產生 |
 | `jinpingmei.html` | `/jinpingmei` | 12/12「酒色財氣：從《金瓶梅》學會職場降妖術」場次頁 |
 | `ThePlumInTheGoldenVase-text.html` | `/ThePlumInTheGoldenVase-text` | 12/12 現場用的手機版原文頁（人物關係＋原文）；人物卡背面與桌卡的 QR Code 連到這裡。`noindex`，首頁不連過來。原文段落等胡教授提供簡報後再更新 |
+| `jinpingmei-guide.html` | `/jinpingmei-guide` | 12/12 行前導讀（故事簡介、人物關係圖、原文與白話、四個問題、當天提醒）；行前通知信裡的導讀連結。`noindex`，首頁不連過來 |
 | `adhd.html` | `/adhd` | 成人 ADHD 場次頁，**日期待公布、目前隱藏**：首頁與金瓶梅頁都不連過來（原文頁「今天之後」會連過來，預計 12/12 前公布），`<head>` 設 `noindex`（11/14 決定延到 2027 年 1 月） |
 | `assets/` | | logo、胡衍南講者照、favicon、首頁 hero 底圖 `venue.jpg`（Drizzle 空場照，模糊後當底） |
 | `vercel.json` | | `cleanUrls`（去掉 .html），以及 `/vol3`、`/vol4`、舊檔名的轉址 |
