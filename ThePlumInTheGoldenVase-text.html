@@ -60,7 +60,7 @@ body::before {
   border-bottom: 1px solid var(--line);
 }
 .bar .wrap { display: flex; align-items: center; gap: 4px; padding-block: 10px; }
-.fsrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.85rem; }
+.intro .fshint { font-size: 0.85rem; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a {
@@ -69,9 +69,10 @@ body::before {
   display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--line);
 }
 .tabs a.on { color: var(--bg); background: var(--gold); border-color: var(--gold); font-weight: 700; }
-.size { display: flex; gap: 2px; flex: none; }
+.size { display: flex; gap: 2px; flex: none; padding-left: 4px; border-left: 1px solid var(--line); }
+.tabs a, .size button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .size button {
-  width: 36px; height: 40px; border-radius: 999px; border: 1px solid var(--line);
+  width: 34px; height: 40px; padding: 0; border-radius: 999px; border: 1px solid var(--line);
   background: var(--panel); color: var(--fg); font-family: var(--serif); font-weight: 700; cursor: pointer;
 }
 .size button:disabled { opacity: 0.35; cursor: default; }
@@ -153,14 +154,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <p class="series">酒色財氣</p>
   <h1>從《金瓶梅》<br>學會職場降妖術</h1>
   <p>今天投影上的原文都在這裡，每段的標題和投影畫面一樣。聽教授念的時候，可以在手機上跟著讀。</p>
-  <p class="legend-mark"><b>紅色粗體</b>和<u>紅色底線</u>：胡老師簡報特別標出的句子，現場會特別講。</p>
+  <p class="legend-mark"><b>紅色粗體</b>和<u>紅色底線</u>：教授簡報特別標出的句子，現場會特別講。</p>
   <p class="warn">內容含古典小說中直白的情慾描寫。原文依講者簡報，文字與標點保留版本原貌。</p>
-  <div class="fsrow"><span>字級</span>
-    <div class="size" role="group" aria-label="字級">
-      <button type="button" class="sm" id="fs-down" aria-label="縮小字級">A−</button>
-      <button type="button" class="lg" id="fs-up" aria-label="放大字級">A+</button>
-    </div>
-  </div>
+  <p class="fshint">字太小？右上角的 A− A+ 可以隨時調整字級。</p>
 </div>
 
 <nav class="bar" aria-label="章節">
@@ -172,6 +168,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
       <a href="#ch2" data-for="ch2">潘金蓮</a>
       <a href="#ch3" data-for="ch3">如意兒</a>
       <a href="#ch4" data-for="ch4">應伯爵</a>
+    </div>
+    <div class="size" role="group" aria-label="字級">
+      <button type="button" class="sm" id="fs-down" aria-label="縮小字級">A−</button>
+      <button type="button" class="lg" id="fs-up" aria-label="放大字級">A+</button>
     </div>
   </div>
 </nav>
@@ -447,13 +447,37 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   var i = 1;
   try { var s = parseInt(localStorage.getItem(key), 10); if (s >= 0 && s < sizes.length) i = s; } catch (e) {}
   var down = document.getElementById('fs-down'), up = document.getElementById('fs-up');
+  var bar = document.querySelector('.bar');
+  var anchors = document.querySelectorAll('.intro, .ch-head, .psg, .reflect, .cue, .hub, .grp, .next, .links');
+  function readingAnchor() {
+    var top = bar.getBoundingClientRect().bottom;
+    for (var k = 0; k < anchors.length; k++) {
+      var r = anchors[k].getBoundingClientRect();
+      if (r.bottom > top + 8) {
+        // keep the same fraction of this block at the top of the screen
+        return { el: anchors[k], top: top, frac: r.height ? Math.max(0, top - r.top) / r.height : 0 };
+      }
+    }
+    return null;
+  }
+  function change(step) {
+    var n = i + step;
+    if (n < 0 || n >= sizes.length) return;
+    var a = window.scrollY > 0 ? readingAnchor() : null;
+    i = n; apply();
+    if (a) {
+      var r = a.el.getBoundingClientRect();
+      var want = a.top - a.frac * r.height;
+      window.scrollBy({ top: r.top - want, left: 0, behavior: 'instant' });
+    }
+  }
   function apply() {
     document.documentElement.style.setProperty('--fs', sizes[i] + 'rem');
     down.disabled = i === 0; up.disabled = i === sizes.length - 1;
     try { localStorage.setItem(key, String(i)); } catch (e) {}
   }
-  down.addEventListener('click', function () { if (i > 0) { i--; apply(); } });
-  up.addEventListener('click', function () { if (i < sizes.length - 1) { i++; apply(); } });
+  down.addEventListener('click', function () { change(-1); });
+  up.addEventListener('click', function () { change(1); });
   apply();
 
   var links = Array.prototype.slice.call(document.querySelectorAll('#tabs a'));
@@ -461,7 +485,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
     links.forEach(function (a) {
       var on = a.getAttribute('data-for') === id;
       a.classList.toggle('on', on);
-      if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+      if (on) {
+        a.setAttribute('aria-current', 'true');
+        var t = a.parentNode, l = a.offsetLeft - t.offsetLeft;
+        if (l < t.scrollLeft || l + a.offsetWidth > t.scrollLeft + t.clientWidth) t.scrollLeft = l - (t.clientWidth - a.offsetWidth) / 2;
+      } else { a.removeAttribute('aria-current'); }
     });
   }
   mark('people');
